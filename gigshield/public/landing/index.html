@@ -4165,7 +4165,7 @@ const R=new THREE.WebGLRenderer({canvas:c,antialias:false,alpha:true,powerPrefer
 let dpr=1;R.setPixelRatio(dpr);R.autoClear=false;
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(28,1,.1,200),BS=new THREE.Scene(),BC=new THREE.Camera();
 let ready=0;
-const load=src=>{const i=new Image(),t=new THREE.Texture(i);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;i.onload=()=>{t.needsUpdate=true;ready++};i.src=src;return t};
+const load=src=>{const i=new Image(),t=new THREE.Texture(i);i.decoding='async';t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;i.onload=()=>{t.needsUpdate=true;ready++};i.src=src;return t};
 const paint=draw=>{const e=document.createElement('canvas');e.width=1020;e.height=827;draw(e.getContext('2d'));const t=new THREE.CanvasTexture(e);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;return t};
 const mask=paint(g=>{g.fillRect(0,0,1020,827);g.filter='blur(2px)';g.fillStyle='#fff';g.beginPath();
  '624,330 628,230 662,155 720,88 800,50 890,42 980,50 1062,90 1122,162 1156,250 1160,330 1152,450 1128,558 1050,618 960,658 890,668 820,660 730,622 655,558 628,450'.split(' ').forEach(s=>{const[x,y]=s.split(',');g.lineTo(x-380,y)});g.fill()});
@@ -4176,7 +4176,7 @@ const U={helm:{value:load(HELM)},bare:{value:load(BARE)},mk:{value:mask},dm:{val
  Q:{value:Q},P:{value:P},T:{value:0},front:{value:0}};
 // shared water: expanding rings from each drop
 const water=`uniform vec2 res;uniform vec4 Q[10];uniform float T;
-vec3 water(vec2 p){vec3 w=vec3(0.);for(int i=0;i<10;i++){float age=T-Q[i].z;if(age<0.||age>2.8)continue;vec2 d=p-Q[i].xy;float r=length(d),x=r-age*.55;
+vec3 water(vec2 p){vec3 w=vec3(0.);for(int i=0;i<6;i++){float age=T-Q[i].z;if(age<0.||age>2.8)continue;vec2 d=p-Q[i].xy;float r=length(d),x=r-age*.55;
 float a=sin(x*58.)*exp(-x*x*110.)*exp(-age*1.5)*Q[i].w;w+=vec3(d/max(r,.001)*a*.013,a*.7);}return w;}`;
 // flowing contour lines on white; orange spreads through them as the rider is heard
 const LC=$('canvas.lines'),L=new THREE.WebGLRenderer({canvas:LC,antialias:false,alpha:true,premultipliedAlpha:false});
@@ -4211,7 +4211,7 @@ vec2 b2=max(abs(px-quiet2.xy)-quiet2.zw,0.);al*=mix(.7,1.,smoothstep(0.,110.,len
 al=max(al,crest*.9);col=mix(col,vec3(1.,.94,.85),crest*heard);col=mix(col,vec3(.99,.26,.05),crest*(1.-heard));
 al=clamp(al,0.,1.);float oa=al+(1.-al)*heard;
 gl_FragColor=vec4((col*al+bg*heard*(1.-al))/max(oa,.001),oa);}`})));
-function sizeLines(){const w=hero.clientWidth,hh=hero.clientHeight,r=.75;L.setPixelRatio(r);L.setSize(w,hh,false);LU.dpr.value=r;LU.size.value.set(w,hh);
+function sizeLines(){const w=hero.clientWidth,hh=hero.clientHeight,r=.65;L.setPixelRatio(r);L.setSize(w,hh,false);LU.dpr.value=r;LU.size.value.set(w,hh);
  LU.off.value.set(c.offsetLeft,hh-c.offsetTop-c.clientHeight);LU.ch.value=c.clientHeight;
  const l=$('.lead');LU.quiet.value.set(l.offsetLeft+l.offsetWidth/2,hh-l.offsetTop-l.offsetHeight/2,l.offsetWidth/2,l.offsetHeight/2);
  const d=$('.side').getBoundingClientRect(),o=hero.getBoundingClientRect();LU.quiet2.value.set(d.left-o.left+d.width/2,o.bottom-d.top-d.height/2,d.width/2,d.height/2)}
@@ -4282,8 +4282,8 @@ let lastRender=0;
 R.setAnimationLoop(()=>{const now=T();if(document.hidden||scrollY>hero.offsetHeight||ready<2)return;
  if(start===undefined){start=now;last=now;lastRender=now;[.45,.8,1.15].forEach((d,i)=>fromRider(1.1,.5-i*.12,now+d,i))}
  const s=still?99:now-start;
- const minStep=(inside||held||s<=4)?.016:.033;
- if(now-lastRender<minStep)return;
+ const minStep=(inside||held||s<=4)?0:.032;
+ if(minStep&&now-lastRender<minStep)return;
  const dt=Math.min(now-last,.05);last=now;lastRender=now;
  U.T.value=still?0:now;
  const k=Math.min(Math.max((s-1.5)/2.6,0),1);U.front.value=1.05*ease(k);wave(Math.min(Math.max((s-1.55)/2,0),1),now);
