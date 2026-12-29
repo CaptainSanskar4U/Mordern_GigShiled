@@ -4272,8 +4272,11 @@ const off=$('.bg:not(.on)');
 function wave(k,t){const w=hero.clientWidth,hh=hero.clientHeight,cx=w/2,cy=c.offsetTop+c.clientHeight*.42,R0=Math.hypot(Math.max(cx,w-cx),Math.max(cy,hh-cy))*1.12,e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
  LU.we.value=e;LU.wr.value=k===1?1e5:R0*e;LU.wt.value=t;
  if(k===waved&&(k===0||k===1))return;waved=k;
- if(k===0){off.style.visibility='visible';off.style.clipPath='none';on.style.clipPath='circle(0px at '+cx+'px '+cy+'px)';return}if(k===1){on.style.clipPath='none';off.style.clipPath='circle(0)';off.style.visibility='hidden';return}
- off.style.visibility='visible';on.style.clipPath='circle('+(R0*e).toFixed(1)+'px at '+cx+'px '+cy+'px)'}
+ if(k===0){off.style.visibility='visible';off.style.webkitMaskImage=off.style.maskImage='none';on.style.clipPath='circle(0px at '+cx+'px '+cy+'px)';return}
+ if(k===1){on.style.clipPath='none';off.style.visibility='hidden';off.style.webkitMaskImage=off.style.maskImage='none';return}
+ const rad=(R0*e).toFixed(1),m='radial-gradient(circle at '+cx+'px '+cy+'px,transparent '+rad+'px,#000 '+rad+'px)';
+ off.style.visibility='visible';off.style.webkitMaskImage=off.style.maskImage=m;
+ on.style.clipPath='circle('+rad+'px at '+cx+'px '+cy+'px)'}
 const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 let lastRender=0;
 R.setAnimationLoop(()=>{const now=T();if(document.hidden||scrollY>hero.offsetHeight||ready<2)return;
