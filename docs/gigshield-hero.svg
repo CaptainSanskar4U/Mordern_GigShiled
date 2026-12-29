@@ -1,138 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="GigShield — Legal rights, evidence vault, and justice for gig workers">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="GigShield — One complaint should not erase a livelihood">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#12110F" />
-      <stop offset="65%" stop-color="#181512" />
-      <stop offset="100%" stop-color="#24140E" />
-    </linearGradient>
-
-    <radialGradient id="orangeGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FC420C" stop-opacity="0.34" />
-      <stop offset="55%" stop-color="#FC420C" stop-opacity="0.09" />
-      <stop offset="100%" stop-color="#FC420C" stop-opacity="0" />
-    </radialGradient>
-
-    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FC420C" />
-      <stop offset="100%" stop-color="#FF8500" />
-    </linearGradient>
-
-    <clipPath id="cardClip">
-      <rect x="0" y="0" width="1200" height="360" rx="22" ry="22" />
+    <clipPath id="frame">
+      <rect width="1200" height="380" rx="20" />
     </clipPath>
+    <clipPath id="orangeWave">
+      <rect x="0" y="0" width="1200" height="380">
+        <animate attributeName="x" values="1200;430;430" keyTimes="0;0.28;1" dur="9s" repeatCount="indefinite" />
+      </rect>
+    </clipPath>
+    <path id="sealRing" d="M 0,0 m -48,0 a 48,48 0 1,1 96,0 a 48,48 0 1,1 -96,0" />
   </defs>
 
-  <g clip-path="url(#cardClip)">
-    <rect width="1200" height="360" fill="url(#bgGrad)" />
+  <g clip-path="url(#frame)">
+    <!-- Warm Paper Left Base -->
+    <rect width="1200" height="380" fill="#F4F2EC" />
 
-    <g stroke="#F4F2EC" stroke-opacity="0.04" stroke-width="1">
-      <line x1="0" y1="72" x2="1200" y2="72" />
-      <line x1="0" y1="144" x2="1200" y2="144" />
-      <line x1="0" y1="216" x2="1200" y2="216" />
-      <line x1="0" y1="288" x2="1200" y2="288" />
-      <line x1="200" y1="0" x2="200" y2="360" />
-      <line x1="400" y1="0" x2="400" y2="360" />
-      <line x1="600" y1="0" x2="600" y2="360" />
-      <line x1="800" y1="0" x2="800" y2="360" />
-      <line x1="1000" y1="0" x2="1000" y2="360" />
-    </g>
-
-    <g fill="none" stroke="#FC420C" stroke-opacity="0.16" stroke-width="1.3">
-      <path d="M-80 280 C 160 190, 320 340, 560 220 C 780 110, 960 270, 1280 160">
-        <animateTransform attributeName="transform" type="translate" values="0 0; 18 -10; 0 0" dur="11s" repeatCount="indefinite" />
+    <!-- Subtle Editorial Topographic Contours on Paper -->
+    <g fill="none" stroke="#12110F" stroke-opacity="0.07" stroke-width="1.2">
+      <path d="M-40 290 C 160 220, 310 340, 520 240 C 740 135, 930 270, 1240 180">
+        <animateTransform attributeName="transform" type="translate" values="0 0; 16 -8; 0 0" dur="10s" repeatCount="indefinite" />
       </path>
-      <path d="M-80 315 C 180 225, 340 375, 580 255 C 800 145, 980 305, 1280 195" stroke-opacity="0.11">
-        <animateTransform attributeName="transform" type="translate" values="0 0; -14 8; 0 0" dur="14s" repeatCount="indefinite" />
-      </path>
-      <path d="M-80 245 C 140 155, 300 305, 540 185 C 760 75, 940 235, 1280 125" stroke-opacity="0.10">
-        <animateTransform attributeName="transform" type="translate" values="0 0; 12 10; 0 0" dur="13s" repeatCount="indefinite" />
+      <path d="M-40 330 C 170 255, 320 375, 530 275 C 750 170, 940 305, 1240 215">
+        <animateTransform attributeName="transform" type="translate" values="0 0; -14 6; 0 0" dur="13s" repeatCount="indefinite" />
       </path>
     </g>
 
-    <circle cx="930" cy="180" r="240" fill="url(#orangeGlow)" />
-
-    <g fill="none" stroke="#FC420C" transform="translate(88, 74)">
-      <circle cx="0" cy="0" r="18" stroke-width="1.5" stroke-opacity="0.6">
-        <animate attributeName="r" values="18;54" dur="3.2s" repeatCount="indefinite" />
-        <animate attributeName="stroke-opacity" values="0.6;0" dur="3.2s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="0" cy="0" r="18" stroke-width="1.2" stroke-opacity="0.4">
-        <animate attributeName="r" values="18;54" dur="3.2s" begin="1.6s" repeatCount="indefinite" />
-        <animate attributeName="stroke-opacity" values="0.4;0" dur="3.2s" begin="1.6s" repeatCount="indefinite" />
-      </circle>
-      <path d="M0 -18 L-15 -11 V1 C-15 10.5 -8.5 18.5 0 21 C8.5 18.5 15 10.5 15 1 V-11 Z" fill="#FC420C" />
-      <path d="M-5.5 1.5 L-1.5 5.5 L6 -3" stroke="#12110F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-    </g>
-
-    <text x="132" y="79" fill="#F4F2EC" fill-opacity="0.68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3.2">
-      LEGAL RIGHTS · EVIDENCE VAULT · ACCESS TO JUSTICE
+    <!-- Left Typography: BLOCKED -->
+    <text x="64" y="56" fill="#12110F" fill-opacity="0.65" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="3">
+      GIGSHIELD · LEGAL RIGHTS &amp; EVIDENCE VAULT
     </text>
 
-    <text x="68" y="168" fill="#F4F2EC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="76" font-weight="900" letter-spacing="-2.5">
-      GIG<tspan fill="#FC420C">SHIELD</tspan>
-    </text>
-
-    <rect x="70" y="186" width="96" height="4" rx="2" fill="url(#accentBar)">
-      <animate attributeName="width" values="96;156;96" dur="5s" repeatCount="indefinite" />
-    </rect>
-
-    <text x="70" y="232" fill="#F4F2EC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.4">
-      Wrongfully blocked?
-      <tspan fill="#FC420C"> Prove your case. Claim your rights.</tspan>
-    </text>
-
-    <text x="70" y="294" fill="#F4F2EC" fill-opacity="0.62" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" letter-spacing="1.1">
-      EN · HI · MR   |   LEGAL GRIEVANCE DRAFTS   |   ED25519 DOSSIER   |   OFFLINE SOS 112
-    </text>
-
-    <g transform="translate(760, 56)">
-      <rect width="380" height="248" rx="18" fill="#171614" stroke="#F4F2EC" stroke-opacity="0.14" stroke-width="1.2" />
-      <rect x="0" y="0" width="380" height="42" rx="18" fill="#201E1B" />
-      <rect x="0" y="24" width="380" height="18" fill="#201E1B" />
-
-      <circle cx="24" cy="21" r="5" fill="#4CC79A">
-        <animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite" />
-      </circle>
-      <text x="38" y="25" fill="#F4F2EC" fill-opacity="0.88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">
-        ADMISSIBLE CASE DOSSIER
+    <g transform="translate(62, 204)">
+      <text x="0" y="0" fill="#12110F" fill-opacity="0.22" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="94" font-weight="900" letter-spacing="-4">
+        BLOCKED
       </text>
-      <text x="356" y="25" text-anchor="end" fill="#4CC79A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700">
-        SEALED
-      </text>
-
-      <text x="24" y="76" fill="#F4F2EC" fill-opacity="0.52" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1">
-        CASE FILE
-      </text>
-      <text x="24" y="96" fill="#F4F2EC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">
-        GS-DEMO-2026
-      </text>
-
-      <text x="195" y="76" fill="#F4F2EC" fill-opacity="0.52" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1">
-        DISPUTE
-      </text>
-      <text x="195" y="96" fill="#FC420C" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5" font-weight="800">
-        ID HOLD + ₹340.60
-      </text>
-
-      <line x1="24" y1="118" x2="356" y2="118" stroke="#F4F2EC" stroke-opacity="0.1" />
-
-      <text x="24" y="144" fill="#F4F2EC" fill-opacity="0.52" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1">
-        INTEGRITY PROOF
-      </text>
-      <text x="24" y="166" fill="#F4F2EC" fill-opacity="0.88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">
-        SHA-256 Manifest + Ed25519 Signature
-      </text>
-
-      <rect x="24" y="186" width="332" height="6" rx="3" fill="#2A2723" />
-      <rect x="24" y="186" width="248" height="6" rx="3" fill="url(#accentBar)">
-        <animate attributeName="width" values="180;332;248" dur="4.5s" repeatCount="indefinite" />
+      <!-- Animated Redaction / Strike Line -->
+      <rect x="-4" y="-36" height="8" rx="4" fill="#12110F" width="0">
+        <animate attributeName="width" values="0;340;340" keyTimes="0;0.22;1" dur="9s" repeatCount="indefinite" />
       </rect>
-
-      <text x="24" y="222" fill="#F4F2EC" fill-opacity="0.65" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">
-        Status:
-        <tspan fill="#F4F2EC"> BLOCKED → </tspan>
-        <tspan fill="#4CC79A" font-weight="700">HEARD &amp; READY TO FILE</tspan>
-      </text>
     </g>
+
+    <text x="64" y="268" fill="#12110F" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.4">
+      One complaint shouldn't erase a livelihood.
+    </text>
+
+    <text x="64" y="328" fill="#12110F" fill-opacity="0.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.5">
+      EN · HI · MR   /   WORKER JUSTICE   /   OPEN VERIFIER
+    </text>
+
+    <!-- Sweeping Safety-Orange Justice Half -->
+    <g clip-path="url(#orangeWave)">
+      <rect x="430" y="0" width="770" height="380" fill="#FC420C" />
+
+      <!-- Living Contours on Orange -->
+      <g fill="none" stroke="#12110F" stroke-opacity="0.12" stroke-width="1.4">
+        <path d="M400 90 C 590 30, 760 150, 960 65 C 1080 15, 1170 60, 1240 40">
+          <animateTransform attributeName="transform" type="translate" values="0 0; -14 8; 0 0" dur="11s" repeatCount="indefinite" />
+        </path>
+        <path d="M400 310 C 610 245, 780 355, 980 275 C 1090 230, 1175 280, 1240 250">
+          <animateTransform attributeName="transform" type="translate" values="0 0; 12 -6; 0 0" dur="14s" repeatCount="indefinite" />
+        </path>
+      </g>
+
+      <!-- Right Typography: HEARD. -->
+      <text x="488" y="56" fill="#12110F" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="800" letter-spacing="3">
+        ON RECORD · TAMPER-EVIDENT
+      </text>
+
+      <text x="484" y="206" fill="#12110F" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="108" font-weight="900" letter-spacing="-4.5">
+        HEARD<tspan fill="#F4F2EC">.</tspan>
+      </text>
+
+      <text x="488" y="268" fill="#12110F" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.3">
+        Your evidence. Your language. Your legal case.
+      </text>
+
+      <text x="488" y="328" fill="#12110F" fill-opacity="0.78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4">
+        ENCRYPTED VAULT   ·   LEGAL DRAFTS   ·   OFFLINE SOS 112
+      </text>
+
+      <!-- Rotating Geometric Justice Seal -->
+      <g transform="translate(1078, 190)">
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="28s" repeatCount="indefinite" />
+          <circle r="60" fill="none" stroke="#12110F" stroke-width="1.5" stroke-dasharray="4 6" />
+          <text fill="#12110F" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="800" letter-spacing="2.6">
+            <textPath href="#sealRing" startOffset="0%">ED25519 · SHA-256 · VERIFIED · </textPath>
+          </text>
+        </g>
+        <circle r="32" fill="#12110F" />
+        <path d="M0 -15 L-13 -9 V1 C-13 9 -7.5 15.5 0 18 C7.5 15.5 13 9 13 1 V-9 Z" fill="#FC420C" />
+        <path d="M-4.5 1.5 L-1.2 4.8 L5 -2.5" stroke="#12110F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </g>
+    </g>
+
+    <!-- Crisp Outer Border -->
+    <rect x="0.5" y="0.5" width="1199" height="379" rx="20" fill="none" stroke="#12110F" stroke-opacity="0.18" />
   </g>
 </svg>
