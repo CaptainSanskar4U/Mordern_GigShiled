@@ -1082,7 +1082,7 @@ import { GoogleGenAI } from "@google/genai";
 // server/store.ts
 import crypto3 from "node:crypto";
 import fs2 from "node:fs";
-import os from "node:os";
+import os2 from "node:os";
 import path2 from "node:path";
 
 // src/lib/payout-auditor-logic.ts
@@ -1760,6 +1760,7 @@ function buildBenchmarkCollectiveSignals(nowMs = Date.now()) {
 // server/crypto-trust.ts
 import crypto from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 // src/lib/trust-logic.ts
@@ -1916,7 +1917,7 @@ function buildProofBundleJson(params) {
 }
 
 // server/crypto-trust.ts
-var STORAGE_BASE_DIR = path.resolve(process.cwd(), ".local-storage");
+var STORAGE_BASE_DIR = process.env.VERCEL ? path.join(os.tmpdir(), "gigshield-local-storage") : path.resolve(process.cwd(), ".local-storage");
 var ED25519_PRIV_PATH = path.join(STORAGE_BASE_DIR, "ed25519-private.pem");
 var cachedKey = null;
 function ensureDir() {
@@ -2126,7 +2127,7 @@ function createRateLimiter(options) {
 }
 
 // server/store.ts
-var STORAGE_BASE_DIR2 = process.env.VERCEL ? path2.join(os.tmpdir(), "gigshield-local-storage") : path2.resolve(process.cwd(), ".local-storage");
+var STORAGE_BASE_DIR2 = process.env.VERCEL ? path2.join(os2.tmpdir(), "gigshield-local-storage") : path2.resolve(process.cwd(), ".local-storage");
 var DB_FILE_PATH = path2.join(STORAGE_BASE_DIR2, "gigshield-db.json");
 var MASTER_KEY_PATH = path2.join(STORAGE_BASE_DIR2, "master.key");
 function ensureStorageDir() {

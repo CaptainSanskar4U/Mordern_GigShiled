@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {
   buildCanonicalLogPayload,
@@ -15,7 +16,9 @@ export interface Ed25519KeyInfo {
   publicKeyObj: crypto.KeyObject;
 }
 
-const STORAGE_BASE_DIR = path.resolve(process.cwd(), '.local-storage');
+const STORAGE_BASE_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'gigshield-local-storage')
+  : path.resolve(process.cwd(), '.local-storage');
 const ED25519_PRIV_PATH = path.join(STORAGE_BASE_DIR, 'ed25519-private.pem');
 
 let cachedKey: Ed25519KeyInfo | null = null;
