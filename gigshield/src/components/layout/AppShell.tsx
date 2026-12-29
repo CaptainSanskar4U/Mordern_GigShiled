@@ -51,7 +51,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   ];
 
   const isNavActive = (itemPath: string) => {
-    if (itemPath === '/home') return path === '/' || path === '/home';
+    if (itemPath === '/home') return path === '/home';
     if (itemPath === '/cases') return path === '/cases' || path.startsWith('/cases/');
     return path === itemPath;
   };
@@ -102,7 +102,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       <aside className="no-print hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 border-r border-[var(--border)] bg-[var(--card)] h-screen sticky top-0 p-4 gap-5 overflow-y-auto">
         <button
           type="button"
-          onClick={() => handleNavigate('/home')}
+          onClick={() => handleNavigate('/')}
+          aria-label="Go to GigShield landing page"
           className="text-left cursor-pointer px-1"
         >
           <GigShieldLogo />
@@ -264,7 +265,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
         {/* Compact mobile top header (includes 1-tap SOS button) */}
         <header className="no-print lg:hidden sticky top-0 z-30 h-14 px-3 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur flex items-center justify-between gap-2">
-          <button type="button" onClick={() => handleNavigate('/home')} className="cursor-pointer shrink-0">
+          <button type="button" onClick={() => handleNavigate('/')} aria-label="Go to GigShield landing page" className="cursor-pointer shrink-0">
             <GigShieldLogo />
           </button>
           <div className="flex items-center gap-1.5 shrink-0">

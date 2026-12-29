@@ -83,7 +83,7 @@ const RouterView: React.FC = () => {
     );
   }
 
-  if (path === '/landing') {
+  if (path === '/' || path === '/landing') {
     return (
       <ErrorBoundary scope="landing">
         <LandingPage />
@@ -101,13 +101,6 @@ const RouterView: React.FC = () => {
   }
 
   if (!token) {
-    if (path === '/') {
-      return (
-        <ErrorBoundary scope="landing">
-          <LandingPage />
-        </ErrorBoundary>
-      );
-    }
     const allowedRedirect =
       path === '/home' ||
       path === '/cases' ||
@@ -139,7 +132,7 @@ const RouterView: React.FC = () => {
     </AppShell>
   );
 
-  if (path === '/' || path === '/home') return wrap('home', <HomeHubPage />);
+  if (path === '/home') return wrap('home', <HomeHubPage />);
   if (path === '/report') return wrap('report', <ReportChatPage />);
   if (path === '/cases') return wrap('cases', <CasesListPage />);
   if (path.startsWith('/cases/')) {
