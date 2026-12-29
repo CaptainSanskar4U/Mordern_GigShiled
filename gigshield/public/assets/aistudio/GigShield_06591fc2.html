@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GigShield</title>
+<meta name="claude:search" content="GigShield home page in light and dark themes, a safety and legal support website for gig workers. It has an incident input bar, four action cards and a theme toggle.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--u:max(.62px,min(.059809vw,.10627vh));
+--bg:#fff;--ink:#060b24;--sub:#555b73;--line:#dfe1e7;--rule:#a9adbb;--card:#fff;--arrow:#ececf0;--input:#fff;--file:#141a35;--o:#ff8500}
+:root[data-theme=dark]{--bg:#000;--ink:#f4f4f6;--sub:#8d90a3;--line:#232327;--rule:#4a4b55;--card:#09090b;--arrow:#1b1b1f;--input:#101011;--file:#b4b7c6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%}
+body{min-height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+button,input{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;width:calc(34*var(--u));height:calc(34*var(--u))}
+header{height:calc(88*var(--u));border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 calc(50*var(--u)) 0 calc(40*var(--u))}
+.logo{display:flex;align-items:center;gap:calc(12*var(--u));font-size:calc(28*var(--u));font-weight:700;letter-spacing:-.02em}
+.logo svg{width:calc(46*var(--u));height:calc(52*var(--u));color:var(--o)}
+b{color:var(--o);font-weight:inherit}
+.pill{margin-left:auto;display:flex;align-items:center;gap:calc(9*var(--u));height:calc(42*var(--u));padding:0 calc(17*var(--u)) 0 calc(20*var(--u));border:1px solid var(--line);border-radius:99px;font-size:calc(15.5*var(--u));font-weight:500}
+.pill i{width:calc(16*var(--u));height:calc(16*var(--u));border-radius:50%;background:#12b85a}
+.sep{width:1px;height:calc(40*var(--u));background:var(--rule);margin:0 calc(29*var(--u)) 0 calc(24*var(--u))}
+.bell{position:relative;display:flex;margin-right:calc(34*var(--u))}
+.bell span{position:absolute;top:calc(-12*var(--u));right:calc(-10*var(--u));width:calc(23*var(--u));height:calc(23*var(--u));border-radius:50%;background:#ee1c3c;color:#fff;font:600 calc(13*var(--u))/calc(23*var(--u)) Inter,sans-serif}
+main{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:calc(83*var(--u))}
+.tag{display:flex;align-items:center;gap:calc(24*var(--u));font-size:calc(19*var(--u));line-height:1.2;font-weight:600;letter-spacing:.22em;color:var(--sub)}
+.tag:before,.tag:after{content:"";width:calc(110*var(--u));height:1px;background:var(--rule)}
+h1{font-size:calc(80*var(--u));line-height:.975;letter-spacing:-.035em;font-weight:700;margin-top:calc(27*var(--u))}
+h1 span{display:block}
+p{font-size:calc(29*var(--u));line-height:1.276;color:var(--sub);margin-top:calc(25*var(--u))}
+.bar{display:flex;align-items:center;width:calc(1239*var(--u));height:calc(86*var(--u));margin-top:calc(28*var(--u));border:1px solid var(--line);border-radius:99px;background:var(--input);box-shadow:0 4px 14px #14193c0d;padding:0 calc(12*var(--u)) 0 calc(34*var(--u))}
+.bar>svg{color:var(--o);width:calc(46*var(--u));height:calc(46*var(--u))}
+input{flex:1;min-width:0;height:100%;font-size:calc(22*var(--u));outline:0;margin-left:calc(46*var(--u))}
+input::placeholder{color:var(--sub)}
+#text:focus,#text:focus-visible{outline:none;box-shadow:none}
+.up{color:var(--file);display:flex}
+.bar .sep{margin:0 calc(31*var(--u))}
+.send{width:calc(72*var(--u));height:calc(72*var(--u));border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;flex:none}
+nav{display:grid;grid-template-columns:repeat(4,calc(369*var(--u)));column-gap:calc(14*var(--u));row-gap:12px;margin-top:calc(40*var(--u))}
+.card{display:flex;align-items:center;text-align:left;height:calc(105*var(--u));padding:0 calc(21*var(--u)) 0 calc(19*var(--u));border:1px solid var(--line);border-radius:calc(20*var(--u));background:var(--card)}
+.card:hover{border-color:var(--rule)}
+.ic{width:calc(84*var(--u));height:calc(84*var(--u));border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 6%,transparent);margin-right:calc(21*var(--u));flex:none}
+.ic svg{width:calc(56*var(--u));height:calc(56*var(--u))}
+.card strong{display:block;font-size:calc(19*var(--u));font-weight:600;white-space:nowrap}
+.card small{display:block;font-size:calc(16*var(--u));color:var(--sub);margin-top:calc(7*var(--u));white-space:nowrap}
+.go{margin-left:auto;width:calc(42*var(--u));height:calc(42*var(--u));border-radius:50%;background:var(--arrow);display:grid;place-items:center;flex:none}
+.go svg{width:calc(24*var(--u));height:calc(24*var(--u));stroke-width:2.6}
+footer{display:flex;align-items:center;gap:calc(17*var(--u));padding:calc(30*var(--u)) calc(38*var(--u)) calc(47*var(--u));font-size:calc(13*var(--u));font-weight:600;letter-spacing:.22em;color:var(--sub)}
+footer i{width:calc(48*var(--u));height:1px;background:var(--rule);margin-right:calc(10*var(--u))}
+footer em{margin-left:auto;font-style:normal;font-weight:500;letter-spacing:0;font-size:calc(19*var(--u))}
+[data-theme=dark] h1{font-weight:500;letter-spacing:-.01em}
+[data-theme=dark] h1 b{font-weight:600}
+[data-theme=dark] .ic{background:none}
+#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;white-space:nowrap}
+#msg:empty{display:none}
+@media(max-width:900px){
+:root{--u:.72px}
+header{padding:0 14px}.pill{font-size:0;padding:0 10px}.sep{margin:0 14px}.bell{margin-right:16px}
+main{padding:36px 16px 0}
+h1{font-size:clamp(30px,9.5vw,64px);line-height:1.1}
+p{font-size:16px}p br{display:none}
+.bar{width:100%;height:62px;padding:0 8px 0 18px}
+input{margin-left:14px;font-size:16px}.bar .sep{margin:0 12px}
+nav{width:100%;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{height:80px;border-radius:14px;padding:0 14px}
+.ic{width:52px;height:52px;margin-right:14px}.ic svg{width:34px;height:34px}
+.card strong{font-size:15px}.card small{font-size:13px}
+footer{flex-wrap:wrap;font-size:10px;padding:32px 16px}footer i{display:none}footer em{font-size:14px}
+}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:#ff850040}
+button{-webkit-tap-highlight-color:transparent}
+.card,.bar,.send,.go,.pill,#theme,.bell,.up{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s,background-color .25s,color .25s}
+.card{box-shadow:0 1px 2px #1419350a}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px -12px #14193529}
+.card:active{transform:translateY(0) scale(.99)}
+.card:hover .go{background:var(--ink);color:var(--bg)}
+.go svg,.ic svg{transition:transform .25s}
+.card:hover .go svg{transform:translateX(2px)}
+.card:hover .ic svg{transform:scale(1.06)}
+.bar{box-shadow:0 10px 30px -14px #14193526}
+.send:hover{transform:scale(1.06);box-shadow:0 8px 20px -6px #ff850099}
+.send:active{transform:scale(.95)}
+#theme,.bell,.up{border-radius:50%}
+#theme:hover,.bell:hover,.up:hover{color:var(--o);transform:scale(1.08)}
+.pill i{box-shadow:0 0 0 3px #12b85a22}
+[data-theme=dark] .card:hover{border-color:#3a3a42;box-shadow:none;background:#0e0e11}
+#msg{box-shadow:0 12px 30px -10px #0006;font-weight:500}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><svg viewBox="0 0 44 50" style="stroke-width:5.5"><path d="M22 3L41 10V27Q39 42 22 48Q5 42 3 27V10ZM31 18Q27 14 22 15C10 16 10 34 22 35Q31 35 31 26H23"/></svg><span>Gig<b>Shield</b></span></div>
+<div class="pill"><i></i>Safety Active</div><span class="sep"></span>
+<button class="bell" aria-label="Notifications, 3" data-msg="You have 3 notifications"><svg viewBox="0 0 24 24"><path d="M4 17h16c-2-2-2-4-2-8a6 6 0 0 0-12 0c0 4 0 6-2 8zM10 21h4"/></svg><span>3</span></button>
+<button id="theme" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg></button>
+</header>
+<main>
+<div class="tag">GIGSHIELD</div>
+<h1><span>Automated Rights.</span><span><b>Real-Time</b> Protection.</span></h1>
+<p>From emergencies to legal support — <br>we’re with you, every step of the way.</p>
+<form class="bar">
+<svg viewBox="0 0 24 24" style="stroke-width:2.3"><path d="M2 12h.1M7 8v8M12 3v18M17 7v10M22 12h.1"/></svg>
+<input id="text" placeholder="Describe what happened..." aria-label="Describe what happened">
+<input id="file" type="file" accept="image/*" hidden>
+<button type="button" class="up" aria-label="Upload image"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M5 20L15 10l6 6"/></svg></button>
+<span class="sep"></span>
+<button class="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M21 3L3 10l7 4 4 7zM10 14L21 3"/></svg></button>
+</form>
+<nav></nav>
+</main>
+<footer><i></i>PROTECT <span>•</span> SUPPORT <span>•</span> EMPOWER<em>GigShield</em></footer>
+<div id="msg" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+$('nav').innerHTML=[
+['Emergency SOS','Get immediate help','#f51f45','M4 18h16c-3-2-2-5-3-10a5 5 0 0 0-10 0c-1 5 0 8-3 10zM12 3V1M9 21q3 3 6 0'],
+['Legal Support','Know your rights','#6d28e8','M12 2v19M6 21h12M4 5h16M4 5L1 13h6L4 5M20 5l-3 8h6zM1 13q3 4 6 0M17 13q3 4 6 0'],
+['Report Incident','File a case with AI','var(--file)','M5 3h9l5 5v13H5zM14 3v5h5M9 13h6M9 17h6'],
+['Track My Case','Get real-time updates','#0b9f4a','M12 2q4 3 8 3v6q-1 8-8 11-7-3-8-11V5q4 0 8-3zM8 12l3 3 5-6']
+].map(([t,s,c,d])=>`<button class="card" data-msg="${t} isn’t connected yet"><span class="ic" style="--c:${c}"><svg viewBox="0 0 24 24" style="stroke-width:1.8"><path d="${d}"/></svg></span><span><strong>${t}</strong><small>${s}</small></span><span class="go"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>`).join('');
+let timer;
+const say=m=>{$('#msg').textContent=m;clearTimeout(timer);timer=setTimeout(()=>$('#msg').textContent='',2500)};
+document.querySelectorAll('[data-msg]').forEach(b=>b.onclick=()=>say(b.dataset.msg));
+const root=document.documentElement;
+try{const v=localStorage.getItem('gs-theme');if(v)root.dataset.theme=v}catch(e){}
+$('#theme').onclick=()=>{const next=root.dataset.theme==='dark'?'light':'dark';const apply=()=>{root.dataset.theme=next};document.startViewTransition?document.startViewTransition(apply):apply();try{localStorage.setItem('gs-theme',next)}catch(e){}};
+$('.up').onclick=()=>$('#file').click();
+$('#file').onchange=e=>e.target.files[0]&&say('Image selected: '+e.target.files[0].name);
+$('form').onsubmit=e=>{e.preventDefault();say($('#text').value.trim()?'Demo only: your report wasn’t sent':'Describe what happened first')};
+</script>
+</body>
+</html>

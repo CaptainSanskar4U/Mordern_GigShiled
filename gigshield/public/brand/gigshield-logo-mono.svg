@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" fill="none">
+  <path d="M28 6L46 13V27C46 39.8 38.2 47.6 28 51.5C17.8 47.6 10 39.8 10 27V13L28 6Z" stroke="#0E1726" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 22H30C33.5 22 35 24.5 35 27C35 30.5 32 33 28 33H24.5C22 33 20.5 34.8 20.5 37C20.5 38.8 22 40 24 40H32" stroke="#0E1726" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="33" cy="40" r="3" fill="#0E1726"/>
+  <text x="60" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="30" fill="#0E1726">GigShield</text>
+</svg>

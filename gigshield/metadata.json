@@ -1,0 +1,6 @@
+{
+  "name": "GigShield",
+  "description": "One platform. One organised case. A clear path from incident to resolution for gig workers in India.",
+  "requestFramePermissions": ["microphone", "geolocation", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,452 @@
+// GigShield — Complete Relational Data Model (PRD Section 9)
+// PostgreSQL + pgvector schema for production deployment.
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+enum UserRole {
+  WORKER
+  LAWYER
+  ADMIN
+}
+
+enum CaseStatus {
+  DRAFT
+  EVIDENCE_GATHERING
+  READY_FOR_REVIEW
+  APPROVED
+  SUBMITTED_BY_WORKER
+  AWAITING_RESPONSE
+  RESPONDED
+  ESCALATING
+  CLOSED
+}
+
+enum CertaintyLevel {
+  VERIFIED
+  YOU_SAID
+  AI_READING
+  UNKNOWN
+}
+
+enum ChecklistStatus {
+  HAVE
+  MISSING
+  CANNOT_GET
+}
+
+model User {
+  id           String          @id @default(cuid())
+  phone        String          @unique
+  email        String?         @unique
+  role         UserRole        @default(WORKER)
+  language     String          @default("en")
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  profile      WorkerProfile?
+  contacts     TrustedContact[]
+  consents     Consent[]
+  devices      Device[]
+  sessions     Session[]
+  cases        Case[]
+  shareGrants  ShareGrant[]
+  appointments Appointment[]
+  notifications Notification[]
+  auditLogs    AuditLog[]
+}
+
+model WorkerProfile {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  displayName  String?
+  city         String?
+  workerTypes  String[] // delivery, grocery, courier, ride-hailing
+  platforms    String[]
+  pinHash      String?
+  motionMode   String   @default("full")
+  textSize     String   @default("normal")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model TrustedContact {
+  id           String   @id @default(cuid())
+  ownerId      String
+  name         String
+  phone        String
+  relationship String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  owner        User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId])
+}
+
+model Consent {
+  id          String    @id @default(cuid())
+  userId      String
+  purpose     String    // ai_processing, location_sos, cloud_sync, policy_alerts
+  granted     Boolean   @default(false)
+  policyVer   String
+  grantedAt   DateTime?
+  withdrawnAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose])
+}
+
+model Device {
+  id         String    @id @default(cuid())
+  userId     String
+  label      String
+  lastSeenAt DateTime  @default(now())
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Case {
+  id             String            @id @default(cuid())
+  ownerId        String
+  caseCode       String            @unique
+  category       String            // false_complaint, suspension, payment_withheld, assault_threat, other
+  platform       String?
+  status         CaseStatus        @default(DRAFT)
+  title          String
+  summary        String
+  incidentDate   String?
+  incidentTime   String?
+  location       String?
+  urgentDanger   Boolean           @default(false)
+  isDemo         Boolean           @default(false)
+  nextAction     String?
+  dueDate        DateTime?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  owner          User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  events         CaseEvent[]
+  statements     Statement[]
+  evidence       Evidence[]
+  versions       CaseFileVersion[]
+  complaints     Complaint[]
+  responses      Response[]
+  reminders      Reminder[]
+  escalations    Escalation[]
+  shareGrants    ShareGrant[]
+  appointments   Appointment[]
+
+  @@index([ownerId, status])
+}
+
+model CaseEvent {
+  id        String   @id @default(cuid())
+  caseId    String
+  ownerId   String
+  type      String
+  title     String
+  detail    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  case      Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId, createdAt])
+}
+
+model Statement {
+  id          String         @id @default(cuid())
+  caseId      String
+  ownerId     String
+  source      String         // voice, typed, follow_up
+  language    String         @default("en")
+  rawText     String
+  certainty   CertaintyLevel @default(YOU_SAID)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  case        Case           @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId])
+}
+
+model Evidence {
+  id             String              @id @default(cuid())
+  caseId         String
+  ownerId        String
+  fileName       String
+  mimeType       String
+  sizeBytes      Int
+  sha256         String
+  storageKey     String
+  isRedactedCopy Boolean             @default(false)
+  originalId     String?
+  checklistKey   String?
+  checklistState ChecklistStatus     @default(HAVE)
+  capturedAt     DateTime?
+  uploadedAt     DateTime            @default(now())
+  sourceLabel    String              @default("worker_upload")
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  case           Case                @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  accessLogs     EvidenceAccessLog[]
+  attachments    ComplaintAttachment[]
+
+  @@index([caseId, ownerId])
+}
+
+model EvidenceAccessLog {
+  id         String   @id @default(cuid())
+  evidenceId String
+  actorId    String
+  action     String   // upload, view, download, share, redact, delete
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  evidence   Evidence @relation(fields: [evidenceId], references: [id], onDelete: Cascade)
+
+  @@index([evidenceId])
+}
+
+model CaseFileVersion {
+  id          String   @id @default(cuid())
+  caseId      String
+  ownerId     String
+  versionNum  Int
+  sections    Json     // 16 structured sections with certainty labels
+  changeNote  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  case        Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@unique([caseId, versionNum])
+}
+
+model Complaint {
+  id                  String                @id @default(cuid())
+  caseId              String
+  ownerId             String
+  recipient           String
+  officialChannel     String
+  channelVerifiedDate String?
+  draftBody           String
+  consentChecked      Boolean               @default(false)
+  approvedAt          DateTime?
+  submittedRefNo      String?
+  submittedAt         DateTime?
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+  case                Case                  @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  attachments         ComplaintAttachment[]
+
+  @@index([caseId])
+}
+
+model ComplaintAttachment {
+  id          String    @id @default(cuid())
+  complaintId String
+  evidenceId  String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  complaint   Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+  evidence    Evidence  @relation(fields: [evidenceId], references: [id], onDelete: Cascade)
+
+  @@unique([complaintId, evidenceId])
+}
+
+model Response {
+  id         String   @id @default(cuid())
+  caseId     String
+  ownerId    String
+  sender     String
+  summary    String
+  receivedAt DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  case       Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId])
+}
+
+model Reminder {
+  id        String   @id @default(cuid())
+  caseId    String
+  ownerId   String
+  title     String
+  dueDate   DateTime
+  done      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  case      Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId, dueDate])
+}
+
+model Escalation {
+  id        String   @id @default(cuid())
+  caseId    String
+  ownerId   String
+  routeKey  String
+  title     String
+  status    String   @default("suggested")
+  sourceId  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  case      Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  title     String
+  body      String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model ShareGrant {
+  id            String    @id @default(cuid())
+  ownerId       String
+  caseId        String
+  recipientName String
+  evidenceIds   String[]
+  expiresAt     DateTime
+  revokedAt     DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  owner         User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  case          Case      @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId, caseId])
+}
+
+model Lawyer {
+  id            String        @id @default(cuid())
+  name          String
+  city          String
+  languages     String[]
+  expertise     String[]
+  legalAid      Boolean       @default(false)
+  enrolmentRef  String?
+  verified      Boolean       @default(false)
+  verifiedAt    DateTime?
+  isDemo        Boolean       @default(false)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  appointments  Appointment[]
+}
+
+model Appointment {
+  id          String   @id @default(cuid())
+  ownerId     String
+  caseId      String
+  lawyerId    String
+  status      String   @default("requested")
+  sharedIds   String[]
+  note        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  owner       User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  case        Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  lawyer      Lawyer   @relation(fields: [lawyerId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId, lawyerId])
+}
+
+model Source {
+  id            String          @id @default(cuid())
+  title         String
+  publisher     String
+  url           String
+  effectiveDate String
+  retrievedDate String
+  verified      Boolean         @default(false)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  versions      SourceVersion[]
+}
+
+model SourceVersion {
+  id         String                     @id @default(cuid())
+  sourceId   String
+  versionTag String
+  content    String
+  embedding  Unsupported("vector(768)")?
+  createdAt  DateTime                   @default(now())
+  updatedAt  DateTime                   @updatedAt
+  source     Source                     @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@index([sourceId])
+}
+
+model PolicyChange {
+  id            String   @id @default(cuid())
+  title         String
+  workerType    String
+  topic         String
+  beforeText    String
+  afterText     String
+  plainSummary  String
+  sourceTitle   String
+  sourceUrl     String
+  publishedDate String
+  effectiveDate String
+  humanReviewed Boolean  @default(false)
+  isDemo        Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Alert {
+  id         String   @id @default(cuid())
+  title      String
+  severity   String   // info, attention, urgent
+  summary    String
+  sourceId   String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String
+  actorRole  String
+  action     String
+  targetType String
+  targetId   String
+  detail     String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  actor      User     @relation(fields: [actorId], references: [id], onDelete: Cascade)
+
+  @@index([actorId, createdAt])
+}
