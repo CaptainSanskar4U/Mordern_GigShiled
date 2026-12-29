@@ -3,7 +3,7 @@ import { ArrowRight, Loader2, Play, ShieldCheck, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export const LandingPage: React.FC = () => {
-  const { navigate, setAuth, pushToast } = useApp();
+  const { navigate, setAuth, pushToast, token } = useApp();
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [demoLoading, setDemoLoading] = useState(false);
   const [error, setError] = useState('');
@@ -18,11 +18,17 @@ export const LandingPage: React.FC = () => {
       } else if (data?.type === 'gigshield:open-login') {
         setError('');
         setShowLoginModal(true);
+      } else if (data?.type === 'gigshield:enter-dashboard') {
+        if (token) {
+          navigate('/home');
+        } else {
+          void handleDemoLogin();
+        }
       }
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, [navigate]);
+  }, [navigate, token]);
 
   useEffect(() => {
     if (!showLoginModal) return;
