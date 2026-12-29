@@ -1,73 +1,50 @@
-<div align="center">
+<p align="center">
+  <a href="https://modern-gigshield.vercel.app">
+    <img src="./docs/gigshield-hero.svg" width="100%" alt="GigShield — From incident to organised case. Proof for every rupee." />
+  </a>
+</p>
 
-<!-- Animated Wave Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:12110F,55:FC420C,100:FF8500&height=210&section=header&text=GIGSHIELD&fontSize=72&fontColor=F4F2EC&fontAlignY=38&animation=fadeIn&desc=From%20incident%20to%20organised%20case%20%E2%80%A2%20Proof%20for%20every%20rupee&descSize=18&descAlignY=62&descColor=F4F2EC" width="100%" alt="GigShield Banner" />
+<p align="center">
+  <a href="https://modern-gigshield.vercel.app"><b>Live App</b></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#-10-second-judge-walkthrough"><b>10s Demo</b></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#-what-gigshield-does"><b>Capabilities</b></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#-architecture"><b>Architecture</b></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#-run-locally--verify"><b>Run Locally</b></a>
+</p>
 
-<!-- Animated Typing Tagline -->
-<a href="https://modern-gigshield.vercel.app">
-  <img src="https://readme-typing-svg.demolab.com?font=Archivo&weight=800&size=22&duration=2600&pause=900&color=FC420C&center=true&vCenter=true&width=760&lines=BLOCKED+%E2%86%92+HEARD.+Get+your+side+on+record.;Deterministic+%E2%82%B9+payout+shortfall+audits.;Ed25519+%2B+SHA-256+tamper-evident+grievance+dossiers.;Multilingual+EN+%C2%B7+HI+%C2%B7+MR+%2B+Offline+SOS+112." alt="GigShield Animated Tagline" />
-</a>
+---
 
-<br />
+## The Problem
 
-[![Live Demo](https://img.shields.io/badge/LIVE_APP-modern--gigshield.vercel.app-FC420C?style=for-the-badge&logo=vercel&logoColor=white)](https://modern-gigshield.vercel.app)
-[![Tests](https://img.shields.io/badge/UNIT_TESTS-40%2F40_PASSING-137A55?style=for-the-badge&logo=checkmarx&logoColor=white)](#-run-locally--verify)
-[![Stack](https://img.shields.io/badge/STACK-React_19_%C2%B7_Vite_8_%C2%B7_Express-132A4A?style=for-the-badge&logo=typescript&logoColor=white)](#-architecture)
-[![Crypto](https://img.shields.io/badge/TRUST-Ed25519_%2B_SHA--256-12110F?style=for-the-badge&logo=letsencrypt&logoColor=white)](#-security--cryptographic-trust)
+India's delivery and ride-share workers lose earnings and platform IDs every day to **opaque algorithmic deductions, unverified customer complaints, and silent policy changes** — while having only scattered screenshots and no structured legal record.
 
-</div>
+**GigShield** turns raw evidence into **one organised, cryptographically verifiable case file** in English, Hindi, or Marathi.
 
 ---
 
 ## ⚡ 10-Second Judge Walkthrough
 
-> **Live URL:** **https://modern-gigshield.vercel.app**
-
-1. Open the **interactive Three.js + Rive landing page** (`/`) — watch the contour field transition from `BLOCKED` to `HEARD.`
-2. Click **`Build your appeal`** in the hero (or **`Login`** in the top-right navbar → **`Demo Login & Enter App`**).
-3. You land directly on the **Dashboard (`/home`)** signed in as **Rohan Patil** (`judge-demo@gigshield.local`) with a pre-loaded Swiggy ID-hold & **`₹340.60`** payout shortfall case (`GS-DEMO-2026`).
-4. Inspect the **Case Workspace**, run the **Payout Auditor**, export an **Ed25519-signed Dossier**, and verify it without logging in at **`/verify`**.
+1. Open **[modern-gigshield.vercel.app](https://modern-gigshield.vercel.app)** — interactive Three.js contour field + helmet shader transitions from `BLOCKED` to `HEARD.`
+2. Click **`Build your appeal`** in the hero (or **`Login`** → **`Demo Login & Enter App`**).
+3. You land straight on the **Dashboard (`/home`)** signed in as **Rohan Patil** (`judge-demo@gigshield.local`) with a pre-loaded Swiggy ID-hold & **`₹340.60`** payout shortfall case (`GS-DEMO-2026`).
+4. Explore the **Case Workspace**, run the **Payout Auditor**, export an **Ed25519-sealed Dossier**, and verify it **without logging in** at **`/verify`**.
 
 ---
 
-## 🎯 Why GigShield Exists
+## 🛡️ What GigShield Does
 
-India's platform delivery and ride-share workers lose earnings and IDs to **opaque algorithmic deductions, unverified customer complaints, and sudden policy shifts** — while lacking structured, admissible proof.
-
-GigShield converts scattered screenshots, voice notes, and payout slips into **one cryptographically verifiable case file**:
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🎙️ Guided Multilingual Intake (<code>/report</code>)</h3>
-      <p>Step-by-step incident intake in <b>English, Hindi (हिन्दी), and Marathi (मराठी)</b> with automatic urgent-danger detection and specialist routing.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>₹ Deterministic Payout Auditor (<code>/payout-auditor</code>)</h3>
-      <p>Parses CSV trip statements and computes exact paise-safe shortfalls — underpaid base pay, excess deductions, and missing incentive tiers.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🔐 Encrypted Vault &amp; RiderCam (<code>/cases/:id</code>, <code>/ridercam</code>)</h3>
-      <p>AES-GCM encrypted evidence storage with canonical <b>SHA-256</b> manifests and in-browser-memory video/audio capture.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>📄 Grounded Document Scanner (<code>/scanner</code>)</h3>
-      <p>Hybrid <b>BM25 + semantic RAG</b> Q&amp;A strictly grounded in uploaded contracts, rate cards, and suspension notices with exact chunk citations.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>📡 Policy &amp; Collective Radar (<code>/policy-radar</code>, <code>/collective-radar</code>)</h3>
-      <p>Clause-by-clause policy diffing across platforms plus <b>k ≥ 3</b> privacy-preserving anomaly detection for regional payout spikes.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🛡️ Ed25519 Dossier &amp; Offline SOS (<code>/verify</code>, <code>/sos</code>)</h3>
-      <p>Printable complaint PDFs with QR codes backed by an append-only <b>Ed25519 transparency log</b>, plus a Service-Worker-cached <b>112 SOS</b> hub.</p>
-    </td>
-  </tr>
-</table>
+| Module | Route | What It Delivers |
+| :--- | :--- | :--- |
+| **Multilingual Intake** | `/report` | Guided incident reporting in **EN / HI / MR** with urgent-danger detection and specialist routing. |
+| **Deterministic Payout Auditor** | `/payout-auditor` | Parses CSV trip statements for exact paise-safe `₹` shortfalls (base pay, deductions, missing tiers). |
+| **Encrypted Vault & RiderCam** | `/cases/:id` · `/ridercam` | AES-GCM encrypted evidence storage with canonical **SHA-256** manifests and memory-only media capture. |
+| **Grounded Document Scanner** | `/scanner` | Hybrid **BM25 + semantic RAG** Q&A strictly grounded in uploaded PDFs/notices with chunk citations. |
+| **Policy & Collective Radar** | `/policy-radar` · `/collective-radar` | Clause-level policy diffs plus **k ≥ 3** privacy-preserving regional anomaly detection. |
+| **Ed25519 Dossier & Offline SOS** | `/verify` · `/sos` | Printable complaint PDFs + QR codes backed by an append-only transparency log, plus offline **112 SOS**. |
 
 ---
 
@@ -94,12 +71,12 @@ flowchart LR
 
 ---
 
-## 🔒 Security & Cryptographic Trust
+## 🔒 Security & Verification Highlights
 
-- **Session & CSRF Protection:** `HttpOnly`, `SameSite` session cookies (`gs_session`), `scrypt` constant-time password hashing, and `X-Requested-With: GigShield` CSRF guard on mutating requests.
-- **Row-Level Isolation:** Every `/api/v1/cases/*`, `/api/v1/documents/*`, `/api/v1/reports/*`, and `/api/v1/payout-audits/*` endpoint enforces `requireAuth` and owner verification.
-- **XSS & Upload Hardening:** `isInlinePreviewSafe` blocks executable `SVG`/`HTML` inline previews; path-traversal checks lock file reads/writes inside `STORAGE_BASE_DIR`; strict `Content-Security-Policy` headers with self-hosted `three.min.js`.
-- **Tamper-Evident Proof:** Every exported dossier hashes its canonical evidence manifest with **SHA-256**, signs the digest with **Ed25519**, and chains it into an append-only transparency log verifiable at `/verify`.
+- **Auth & CSRF:** `HttpOnly`, `SameSite` session cookies (`gs_session`), constant-time `scrypt` password hashing, and `X-Requested-With: GigShield` CSRF protection.
+- **Row-Level Access Control:** Every `/api/v1/cases/*`, `/api/v1/documents/*`, `/api/v1/reports/*`, and `/api/v1/payout-audits/*` endpoint enforces `requireAuth` and owner checks.
+- **Upload & XSS Hardening:** `isInlinePreviewSafe` blocks executable `SVG`/`HTML` inline previews; path-traversal guards lock storage to `STORAGE_BASE_DIR`; strict CSP headers with self-hosted `three.min.js`.
+- **Tamper-Evident Proof:** Exported dossiers compute a canonical **SHA-256** manifest digest, sign it with **Ed25519**, and append it to an integrity-chained transparency log verifiable at `/verify`.
 
 ---
 
@@ -108,7 +85,9 @@ flowchart LR
 ```text
 Mordern_GigShiled/
 ├── README.md
-└── gigshield/                      # Production Full-Stack App (Vercel Root Directory)
+├── docs/
+│   └── gigshield-hero.svg          # Animated SVG hero banner
+└── gigshield/                      # Full-Stack App (Vercel Root Directory)
     ├── api/index.mjs               # Bundled Node ESM Vercel Serverless Entrypoint
     ├── vercel.json                 # Vercel build, output & /api/* rewrite config
     ├── server.ts                   # Express app + Vite dev middleware
@@ -132,14 +111,12 @@ cd gigshield
 # 1. Install dependencies
 npm install --legacy-peer-deps
 
-# 2. Configure environment (optional — works out-of-the-box in local demo mode)
+# 2. Optional env setup (works out-of-the-box in local demo mode)
 cp .env.example .env
 
 # 3. Start full-stack dev server (http://localhost:3000)
 npm run dev
 ```
-
-### Verification Commands
 
 ```bash
 npm run typecheck   # TypeScript check (tsc --noEmit)
@@ -149,6 +126,6 @@ npm run build       # Production Vite bundle (dist/)
 
 ---
 
-<div align="center">
+<p align="center">
   <sub>Built for gig workers in India · Core worker protection stays free · <b>GigShield</b></sub>
-</div>
+</p>
