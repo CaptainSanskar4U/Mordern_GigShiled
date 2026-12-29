@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://modern-gigshield.vercel.app">
-    <img src="./docs/gigshield-hero.svg" width="100%" alt="GigShield — Legal rights, evidence vault, and access to justice for gig workers" />
+    <img src="./docs/gigshield-justice.svg" width="100%" alt="GigShield — One complaint should not erase a livelihood" />
   </a>
 </p>
 

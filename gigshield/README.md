@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://modern-gigshield.vercel.app">
-    <img src="../docs/gigshield-hero.svg" width="100%" alt="GigShield — From incident to organised case. Proof for every rupee." />
+    <img src="../docs/gigshield-justice.svg" width="100%" alt="GigShield — One complaint should not erase a livelihood" />
   </a>
 </p>
 
