@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {
   assignSpecialistAgent,
@@ -147,7 +148,9 @@ export interface PayoutAuditRecord {
   updatedAt: string;
 }
 
-export const STORAGE_BASE_DIR = path.resolve(process.cwd(), '.local-storage');
+export const STORAGE_BASE_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'gigshield-local-storage')
+  : path.resolve(process.cwd(), '.local-storage');
 const DB_FILE_PATH = path.join(STORAGE_BASE_DIR, 'gigshield-db.json');
 const MASTER_KEY_PATH = path.join(STORAGE_BASE_DIR, 'master.key');
 

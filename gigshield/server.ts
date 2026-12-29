@@ -2,7 +2,6 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import dotenv from 'dotenv';
-import { createServer as createViteServer } from 'vite';
 import {
   ActionPlanToggleSchema,
   AgentChatRequestSchema,
@@ -141,7 +140,8 @@ function issueSession(req: Request, res: Response, userId: string): string {
   return token;
 }
 
-async function createApp() {
+export async function createApp(options?: { serverless?: boolean }) {
+  const isServerless = Boolean(options?.serverless || process.env.VERCEL);
   // Load durable local persistence before handling any request
   loadStoreFromDisk();
   const demoDossier = db.dossierLedger.get('DOS-DEMO-2026');
@@ -946,27 +946,32 @@ async function createApp() {
 
   // Mount 9+ Upgrade Routes (Ed25519 Trust Log, Voice Intake HI/MR/EN, Collective Anomaly Radar, Policy Scheduler)
   registerWinningUpgradeRoutes(app, requireAuth, sendError, aiLimiter);
-  startPolicySchedulerLoop();
+  if (!isServerless) {
+    startPolicySchedulerLoop();
+  }
 
   // JSON 404 for unknown /api/* routes before SPA fallback
   app.all('/api/*', (_req, res) => {
     return sendError(res, 404, 'NOT_FOUND', 'API endpoint not found.', 'Check the request URL.');
   });
 
-  // Vite dev middleware or static dist serving
-  const isProd = process.env.NODE_ENV === 'production';
-  if (!isProd) {
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    });
-    app.use(vite.middlewares);
-  } else {
-    const distPath = path.resolve(process.cwd(), 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
-    });
+  // Vite dev middleware or static dist serving (skipped in Vercel serverless)
+  if (!isServerless) {
+    const isProd = process.env.NODE_ENV === 'production';
+    if (!isProd) {
+      const { createServer: createViteServer } = await import('vite');
+      const vite = await createViteServer({
+        server: { middlewareMode: true },
+        appType: 'spa',
+      });
+      app.use(vite.middlewares);
+    } else {
+      const distPath = path.resolve(process.cwd(), 'dist');
+      app.use(express.static(distPath));
+      app.get('*', (_req, res) => {
+        res.sendFile(path.join(distPath, 'index.html'));
+      });
+    }
   }
 
   // JSON-safe Express error handler so /api/* never returns HTML error pages
@@ -996,23 +1001,29 @@ async function createApp() {
     return next(err);
   });
 
-  const port = Number(process.env.PORT || 3000);
-  app.listen(port, '0.0.0.0', () => {
-    console.log(`GigShield server listening on http://localhost:${port}`);
-  });
+  if (!isServerless) {
+    const port = Number(process.env.PORT || 3000);
+    app.listen(port, '0.0.0.0', () => {
+      console.log(`GigShield server listening on http://localhost:${port}`);
+    });
 
-  const handleShutdown = () => {
-    flushStoreToDisk();
-    process.exit(0);
-  };
-  process.on('SIGINT', handleShutdown);
-  process.on('SIGTERM', handleShutdown);
-  process.on('unhandledRejection', (reason) => {
-    console.error('[Server] Unhandled promise rejection:', reason instanceof Error ? reason.message : reason);
-  });
+    const handleShutdown = () => {
+      flushStoreToDisk();
+      process.exit(0);
+    };
+    process.on('SIGINT', handleShutdown);
+    process.on('SIGTERM', handleShutdown);
+    process.on('unhandledRejection', (reason) => {
+      console.error('[Server] Unhandled promise rejection:', reason instanceof Error ? reason.message : reason);
+    });
+  }
+
+  return app;
 }
 
-createApp().catch((err) => {
-  console.error('Failed to start GigShield server:', err);
-  process.exit(1);
-});
+if (!process.env.VERCEL) {
+  createApp().catch((err) => {
+    console.error('Failed to start GigShield server:', err);
+    process.exit(1);
+  });
+}
