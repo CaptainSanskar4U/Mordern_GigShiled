@@ -2281,8 +2281,8 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
           </div>
           <canvas aria-label="Delivery rider wearing a full-face helmet"></canvas>
           <div class="lead">
-            <h1>Suspended by a false complaint? Get your side heard.</h1><a class="btn" href="/home" data-enter-dashboard="true">Build your
-              appeal</a>
+            <h1>Suspended by a false complaint? Get your side heard.</h1><button class="btn" type="button" style="border:0;cursor:pointer;font:inherit" data-enter-dashboard="true">Build your
+              appeal</button>
           </div>
           <div class="side"><button class="sos" type="button">Hold to <br>try SOS</button><span role="status">Demo only.
               Nothing is sent.</span><button class="replay" type="button">Replay</button></div>
@@ -4296,10 +4296,11 @@ fit();addEventListener('resize',fit);document.fonts.ready.then(fit);
 if(still||document.querySelector('.fallback')){hero.classList.remove('intro');document.querySelector('.bg.on').style.clipPath='none';document.querySelector('.bg:not(.on)').style.display='none'}
 </script>
   <script>
-    document.addEventListener('click', function (e) {
+    window.addEventListener('click', function (e) {
       var dashTrigger = e.target && e.target.closest ? e.target.closest('[data-enter-dashboard]') : null;
       if (dashTrigger) {
         e.preventDefault();
+        e.stopImmediatePropagation();
         if (window.parent && window.parent !== window) {
           window.parent.postMessage({ type: 'gigshield:enter-dashboard' }, window.location.origin);
         } else {
@@ -4310,6 +4311,7 @@ if(still||document.querySelector('.fallback')){hero.classList.remove('intro');do
       var loginTrigger = e.target && e.target.closest ? e.target.closest('[data-open-demo-login]') : null;
       if (loginTrigger) {
         e.preventDefault();
+        e.stopImmediatePropagation();
         if (window.parent && window.parent !== window) {
           window.parent.postMessage({ type: 'gigshield:open-login' }, window.location.origin);
         } else {
