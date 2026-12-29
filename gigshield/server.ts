@@ -1021,7 +1021,7 @@ export async function createApp(options?: { serverless?: boolean }) {
   return app;
 }
 
-if (!process.env.VERCEL) {
+if (!process.env.VERCEL && process.argv[1]?.endsWith('server.ts')) {
   createApp().catch((err) => {
     console.error('Failed to start GigShield server:', err);
     process.exit(1);
