@@ -97,6 +97,19 @@ npm run build          # production Vite build (dist/)
 
 ---
 
+## Repository Structure
+
+| Path | Description |
+| :--- | :--- |
+| [`gigshield/`](./gigshield) | Full-stack GigShield web app (React 19 + Vite 8 + Express / Vercel serverless API). |
+| [`docs/`](./docs) | Visual assets, SVGs, and documentation media. |
+| [`landonorris-site/`](./landonorris-site) | Interactive landing site prototype. |
+| [`recap_2026/`](./recap_2026) | Spider-Verse × Nolan 2.5D recap storyboard, audio synthesis, and compositor. |
+| [`blender_2026_short/`](./blender_2026_short) | Blender 4.5.15 procedural 3D scene generator. |
+| [`2026.md`](./2026.md) | Personal 2026 recap story brief. |
+
+---
+
 <p align="center">
   <sub>Core worker protection stays free · <b>GigShield</b></sub>
 </p>
