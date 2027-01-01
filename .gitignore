@@ -5,3 +5,23 @@ __pycache__/
 *.pyc
 node_modules/
 .env
+
+# Generated media, renders, and local assets
+*.mp4
+*.blend
+*.blend1
+*.pdf
+*.pptx
+Screenshot *.png
+2026_Static_Frames/
+demo_clips/
+files (1)/
+spidermana asset/
+blender_2026_short/frames/
+blender_2026_short/output/
+blender_2026_short/qc/
+recap_2026/01_refs/
+recap_2026/02_keyframes/
+recap_2026/03_audio/
+recap_2026/05_qc/
+recap_2026/output/
